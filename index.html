@@ -7,35 +7,46 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="menacing-bg" aria-hidden="true">
+    <span>ゴ</span><span>ゴ</span><span>ゴ</span><span>ゴ</span>
+    <span>ゴ</span><span>ゴ</span><span>ゴ</span><span>ゴ</span>
+  </div>
+  <div id="fx-layer" aria-hidden="true"></div>
+
   <header class="hero">
     <div class="hero-card">
-      <img class="avatar" src="./profile.jpg" alt="Surapong Khambusdee (Frong)" />
+      <div class="avatar-wrap">
+        <img class="avatar" src="./profile.jpg" alt="Surapong Khambusdee (Frong)" />
+        <span class="stand-ring"></span>
+      </div>
       <div class="hero-info">
-        <span class="badge">JOJO PART 4 • KILLER QUEEN THEME</span>
+        <span class="badge">JOJO PART 4 • 『KILLER QUEEN』</span>
         <h1>นาย สุรพงษ์ คำบุศย์ดี <span>(ฟรองค์)</span></h1>
         <p class="en-name">Surapong Khambusdee (Frong)</p>
         <p class="subtitle">กำลังศึกษาสาขา เทคโนโลยีสารสนเทศ (Information Technology) • สนใจด้าน IT &amp; Web Development</p>
         <div class="actions">
           <a class="btn primary" href="mailto:670401233110@udru.ac.th">670401233110@udru.ac.th</a>
           <a class="btn secondary" href="https://github.com/josojosap" target="_blank" rel="noopener">GitHub: @josojosap</a>
+          <button type="button" id="bomb-btn" class="btn bomb">💥 First Bomb</button>
+          <button type="button" id="btd-btn" class="btn btd">⏳ Bites the Dust</button>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="section">
+    <section class="section reveal">
       <h2>🛠️ Tools &amp; Technologies</h2>
       <div class="skills">
-        <span>CSS3</span>
-        <span>JavaScript</span>
-        <span>Python</span>
-        <span>MySQL</span>
-        <span>Git</span>
+        <span class="skill-pill">CSS3</span>
+        <span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">MySQL</span>
+        <span class="skill-pill">Git</span>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section reveal">
       <h2>🗂️ Featured Projects (5 Works)</h2>
       <div class="grid">
         <a class="card" href="https://github.com/josojosap/killer-queen-portfolio" target="_blank" rel="noopener">
@@ -65,5 +76,36 @@
   <footer>
     <p>© 2026 Surapong Khambusdee (Frong) • 『KILLER QUEEN』has already touched this portfolio.</p>
   </footer>
+
+  <script>
+    const fxLayer = document.getElementById("fx-layer");
+
+    function triggerBomb(x, y) {
+      const wave = document.createElement("span");
+      wave.className = "bomb-wave";
+      wave.style.left = x + "px";
+      wave.style.top = y + "px";
+      fxLayer.appendChild(wave);
+      setTimeout(() => wave.remove(), 750);
+    }
+
+    document.getElementById("bomb-btn").addEventListener("click", (e) => {
+      const rect = e.target.getBoundingClientRect();
+      triggerBomb(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+
+    document.querySelectorAll(".skill-pill").forEach((pill) => {
+      pill.addEventListener("click", (e) => {
+        triggerBomb(e.clientX, e.clientY);
+      });
+    });
+
+    document.getElementById("btd-btn").addEventListener("click", () => {
+      document.body.classList.remove("bites-the-dust");
+      void document.body.offsetWidth;
+      document.body.classList.add("bites-the-dust");
+      setTimeout(() => document.body.classList.remove("bites-the-dust"), 900);
+    });
+  </script>
 </body>
 </html>
